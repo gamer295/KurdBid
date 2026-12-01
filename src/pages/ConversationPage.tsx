@@ -46,7 +46,7 @@ const ConversationPage: React.FC = () => {
     if (isRecording) return;
 
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      alert(isRTL ? "بەداخەوە مایکڕۆفۆن لەم وێبگەڕەدا پشتگیری ناکرێت" : "Microphone access is not supported in this browser.");
+      alert(t('micNotSupported'));
       return;
     }
 
@@ -88,13 +88,9 @@ const ConversationPage: React.FC = () => {
     } catch (err: any) {
       console.error("Error accessing microphone:", err);
       if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-        alert(isRTL 
-          ? "تکایە ڕێگە بدە بە مایکڕۆفۆن بۆ ناردنی پەیامی دەنگی. ئەگەر لەناو ئەپەکەی گوگل دایت، پێشنیار دەکەین لە وێبگەڕی براوسەر بیکەیتەوە." 
-          : "Microphone permission denied. If you are inside the Google App, we recommend opening in a regular browser.");
+        alert(t('micPermissionDenied'));
       } else {
-        alert(isRTL 
-          ? "هەڵەیەک ڕوویدا لە دەستگەیشتن بە مایکڕۆفۆن. تکایە پەرەکە نوێ بکەرەوە." 
-          : "Could not access microphone. Please refresh or check browser settings.");
+        alert(t('micAccessError'));
       }
     }
   };
@@ -316,8 +312,8 @@ const ConversationPage: React.FC = () => {
       await addDoc(collection(db, 'conversations', id, 'messages'), messageData);
 
       let lastMsgText = chatText;
-      if (chatImage) lastMsgText = isRTL ? '📷 وێنە' : '📷 Image';
-      if (chatAudio) lastMsgText = isRTL ? '🎤 پەیامی دەنگی' : '🎤 Voice message';
+      if (chatImage) lastMsgText = t('imageMsg');
+      if (chatAudio) lastMsgText = t('voiceMsg');
 
       // Update conversation
       await updateDoc(doc(db, 'conversations', id), {
@@ -344,7 +340,7 @@ const ConversationPage: React.FC = () => {
     }
   };
 
-  if (loading) return <div className="text-center py-20">{isRTL ? 'چاوەڕێبە...' : 'Loading chat...'}</div>;
+  if (loading) return <div className="text-center py-20">{t('loading')}</div>;
 
   return (
     <div className="max-w-4xl mx-auto flex flex-col h-[calc(100vh-5rem)] md:h-[calc(100vh-12rem)] bg-white md:rounded-3xl shadow-xl border-x md:border overflow-hidden">
@@ -362,7 +358,7 @@ const ConversationPage: React.FC = () => {
               </div>
               <div className="overflow-hidden">
                 <h2 className="font-bold text-gray-900 group-hover:text-indigo-600 transition-colors text-sm md:text-base truncate">{item.title}</h2>
-                <p className="text-xs md:text-sm font-bold text-indigo-600 leading-none mt-1">{item.price?.toLocaleString()} {isRTL ? 'د.ع' : 'IQD'}</p>
+                <p className="text-xs md:text-sm font-bold text-indigo-600 leading-none mt-1">{item.price?.toLocaleString()} {t('currency')}</p>
               </div>
             </Link>
           )}
@@ -376,7 +372,7 @@ const ConversationPage: React.FC = () => {
                 <h2 className="font-bold text-gray-900 text-sm md:text-base">KurdBid AI Assistant</h2>
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                  <p className="text-[10px] font-black text-orange-600 uppercase tracking-widest">{isRTL ? 'چالاک' : 'ONLINE'}</p>
+                  <p className="text-[10px] font-black text-orange-600 uppercase tracking-widest">{t('online')}</p>
                 </div>
               </div>
             </div>
@@ -444,7 +440,7 @@ const ConversationPage: React.FC = () => {
             >
               <Sparkles className="w-4 h-4 animate-pulse" />
               <span className="text-xs font-bold uppercase tracking-widest">
-                {isRTL ? 'AI خەریکی وەڵامدانەوەیە...' : 'AI is responding...'}
+                {t('aiIsResponding')}
               </span>
             </motion.div>
           )}
@@ -484,9 +480,9 @@ const ConversationPage: React.FC = () => {
                     </div>
                     <div>
                       <span className="text-xs font-black text-indigo-900 uppercase tracking-widest block leading-none mb-1">
-                         {isRTL ? "پەیامێکی دەنگی ئامادەیە" : "Voice Message Ready"}
+                         {t('voiceMessageReady')}
                       </span>
-                      <p className="text-[10px] text-indigo-600 font-bold opacity-70 uppercase tracking-tighter">Click send to deliver</p>
+                      <p className="text-[10px] text-indigo-600 font-bold opacity-70 uppercase tracking-tighter">{t('clickSendToDeliver')}</p>
                     </div>
                   </div>
                   <button 
@@ -539,10 +535,10 @@ const ConversationPage: React.FC = () => {
                 <div className="flex items-center gap-3 w-full">
                   <div className="w-2 h-2 bg-red-500 rounded-full animate-ping" />
                   <span className="text-xs md:text-sm font-black text-red-600 uppercase tracking-widest grow">
-                    {isRTL ? 'خەریکی تۆمارکردنە...' : 'Recording...'} {Math.floor(recordingTime / 60)}:{(recordingTime % 60).toString().padStart(2, '0')}
+                    {t('recording')} {Math.floor(recordingTime / 60)}:{(recordingTime % 60).toString().padStart(2, '0')}
                   </span>
                   <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">
-                    {isRTL ? 'بۆ سڕینەوە دەستی لێ هەڵگرە' : 'Release to stop'}
+                    {t('releaseToStop')}
                   </span>
                 </div>
               </div>

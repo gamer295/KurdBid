@@ -1,6 +1,7 @@
 import express from "express";
 import { createServer as createViteServer } from "vite";
 import path from "path";
+import fs from "fs";
 import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -34,9 +35,12 @@ async function startServer() {
     app.get('*', async (req, res, next) => {
       const url = req.originalUrl;
       try {
-        let template = '<!DOCTYPE html><html><head></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>';
+        const htmlPath = path.join(process.cwd(), 'index.html');
+        let template = fs.existsSync(htmlPath)
+          ? fs.readFileSync(htmlPath, 'utf-8')
+          : '<!DOCTYPE html><html><head></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>';
         template = await vite.transformIndexHtml(url, template);
-        res.status(200).set({ 'Content-Type': 'text/html' }).end(template);
+        res.status(200).set({ 'Content-Type': 'text/html', 'Cache-Control': 'no-store' }).end(template);
       } catch (e) {
         vite.ssrFixStacktrace(e as Error);
         next(e);

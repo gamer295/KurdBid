@@ -105,7 +105,7 @@ const Profile: React.FC = () => {
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
     } catch (err: any) {
-      setError(err.message || (t('ku') === 'ku' ? 'هەڵەیەک ڕوویدا' : 'Failed to update profile'));
+      setError(err.message || t('failedUpdateProfile'));
     } finally {
       setLoading(false);
     }
@@ -161,7 +161,15 @@ const Profile: React.FC = () => {
                   : "bg-[#ebecf0] border-border-polish"
               )}>
                 {(formData.photoURL && formData.photoURL.length > 0) ? (
-                   <img src={formData.photoURL} alt="" className="w-full h-full object-cover" />
+                   <img 
+                    src={formData.photoURL} 
+                    alt="" 
+                    className="w-full h-full object-cover" 
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.display = 'none';
+                    }}
+                  />
                 ) : (
                   isDragActive ? <Upload className="w-8 h-8 text-primary animate-bounce" /> : profile.displayName?.charAt(0)
                 )}
@@ -218,14 +226,14 @@ const Profile: React.FC = () => {
                   className="absolute top-full left-0 right-0 z-10 mt-2 p-4 bg-white border border-border-polish shadow-xl rounded-xl space-y-3"
                 >
                   <label className="text-[10px] font-black text-text-light uppercase tracking-widest block">{t('changePhoto')}</label>
-                  <p className="text-[10px] text-text-light italic">{t('ku') === 'ku' ? 'تۆ دەتوانی وێنەکە بگۆڕیت یان بیسڕیتەوە' : 'You can change the photo or clear it'}</p>
+                  <p className="text-[10px] text-text-light italic">{t('photoChangeInst')}</p>
                   <div className="flex gap-2">
                     <button 
                       type="button"
                       onClick={() => setFormData({ ...formData, photoURL: '' })}
                       className="border border-danger/20 text-danger px-3 py-1 text-xs font-bold rounded hover:bg-red-50"
                     >
-                      {t('ku') === 'ku' ? 'سڕینەوەی وێنە' : 'Clear Photo'}
+                      {t('clearPhoto')}
                     </button>
                     <button 
                       type="button"
@@ -319,7 +327,7 @@ const Profile: React.FC = () => {
                 exit={{ opacity: 0, height: 0 }}
                 className="p-3 bg-green-50 text-green-700 border border-green-200 rounded-md text-xs font-medium flex items-center gap-2"
               >
-                <CheckCircle2 className="w-4 h-4" /> {t('ku') === 'ku' ? 'بە سەرکەوتوویی نوێکرایەوە' : 'Profile updated successfully!'}
+                <CheckCircle2 className="w-4 h-4" /> {t('profileUpdated')}
               </motion.div>
             )}
           </AnimatePresence>
@@ -331,7 +339,7 @@ const Profile: React.FC = () => {
               className="btn-polish btn-polish-primary py-3 px-8 flex items-center gap-2 uppercase tracking-widest disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
-              {loading ? (t('ku') === 'ku' ? 'چاوەڕێبە...' : 'Saving...') : t('saveProfile')}
+              {loading ? t('saving') : t('saveProfile')}
             </button>
           </div>
         </form>
@@ -359,7 +367,7 @@ const Profile: React.FC = () => {
 
         <div className="card-polish p-6 bg-white space-y-4">
           <h3 className="text-sm font-bold text-text-dark uppercase tracking-wider">{t('accountSecurity')}</h3>
-          <p className="text-xs text-text-light leading-relaxed">{t('ku') === 'ku' ? 'هەژمارەکەت پارێزراوە لە ڕێگەی گووگڵەوە.' : 'Your account is secured via Google Authentication.'}</p>
+          <p className="text-xs text-text-light leading-relaxed">{t('googleSecurityMsg')}</p>
         </div>
       </div>
 

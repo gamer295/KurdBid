@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KurdBid</string>
+    <string name="title_activity_main">KurdBid</string>
+    <string name="package_name">com.kurdbid.app</string>
+    <string name="custom_url_scheme">com.kurdbid.app</string>
+</resources>

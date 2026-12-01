@@ -67,14 +67,14 @@ const Messages: React.FC = () => {
     }
   };
 
-  if (loading) return <div className="text-center py-20">{isRTL ? 'گەڕان بۆ نامەکان...' : 'Loading messages...'}</div>;
+  if (loading) return <div className="text-center py-20">{t('loadingMessages')}</div>;
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <div className="flex items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">{t('messages')}</h1>
-          <p className="text-gray-500">{isRTL ? 'مێژووی گفتوگۆکانت لەگەڵ کڕیار و فرۆشیارەکان.' : 'Your chat history with buyers and sellers.'}</p>
+          <p className="text-gray-500">{t('chatHistoryMsg')}</p>
         </div>
         {isAdmin && (
           <button 
@@ -82,7 +82,7 @@ const Messages: React.FC = () => {
             className="flex items-center gap-2 bg-primary text-black px-6 py-3 rounded-2xl font-bold hover:bg-primary-hover transition-all active:scale-95 border-2 border-primary"
           >
             <ShieldCheck className="w-5 h-5" />
-            {isRTL ? 'قسەکردن لەگەڵ AI' : 'Talk to AI'}
+            {t('talkToAi')}
           </button>
         )}
       </div>
@@ -137,7 +137,7 @@ const Messages: React.FC = () => {
           <div className="py-20 text-center text-gray-400">
             <MessageSquare className="w-16 h-16 mx-auto mb-4 opacity-20" />
             <p className="text-xl">{t('noConversations')}</p>
-            <p className="text-sm">{isRTL ? 'کاتێک نامە بۆ فرۆشیارێک دەنێریت، چاتەکە لێرە دەردەکەوێت.' : 'When you message a seller, the chat will appear here.'}</p>
+            <p className="text-sm">{t('chatAppearanceMsg')}</p>
           </div>
         )}
       </div>

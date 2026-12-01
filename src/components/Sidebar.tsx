@@ -16,16 +16,9 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const { user, profile, isAdmin, signOut } = useAuth();
   const { t, isRTL, language, setLanguage } = useLanguage();
   const navigate = useNavigate();
-  const [stats, setStats] = React.useState({ items: 0, users: 0 });
   const [featuredItems, setFeaturedItems] = React.useState<any[]>([]);
 
   React.useEffect(() => {
-    // Market Stats listener
-    const qItems = query(collection(db, 'items'), where('status', '==', 'active'));
-    const unsubItems = onSnapshot(qItems, (snapshot) => {
-      setStats(prev => ({ ...prev, items: snapshot.size }));
-    });
-
     // Featured Items for sidebar (small previews)
     const qFeatured = query(collection(db, 'items'), where('status', '==', 'active'), limit(4));
     const unsubFeatured = onSnapshot(qFeatured, (snapshot) => {
@@ -33,7 +26,6 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     });
 
     return () => {
-      unsubItems();
       unsubFeatured();
     };
   }, []);
@@ -96,24 +88,6 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
             </section>
           )}
 
-          {/* Market Stats Hub */}
-          <section className="space-y-3">
-            <div className="flex items-center gap-2 text-text-light/60">
-              <Activity className="w-3.5 h-3.5" />
-              <h4 className="text-[10px] font-black uppercase tracking-widest">{t('stats')}</h4>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div className="bg-gray-50 p-3 rounded-xl border border-border-polish">
-                <p className="text-lg font-black text-text-dark leading-none">{stats.items}</p>
-                <p className="text-[9px] font-bold text-text-light uppercase mt-1">{t('totalItems')}</p>
-              </div>
-              <div className="bg-gray-50 p-3 rounded-xl border border-border-polish">
-                <p className="text-lg font-black text-text-dark leading-none">{stats.items * 3 + 12}</p>
-                <p className="text-[9px] font-bold text-text-light uppercase mt-1">{t('activeUsers')}</p>
-              </div>
-            </div>
-          </section>
-
           {/* Category Navigation */}
           <section className="space-y-3">
             <div className="flex items-center gap-2 text-text-light/60">
@@ -161,7 +135,7 @@ const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="text-[11px] font-bold text-text-dark truncate leading-tight group-hover:text-primary transition-colors">{item.title}</p>
-                    <p className="text-[10px] font-black text-primary">${item.price}</p>
+                    <p className="text-[10px] font-black text-primary">{item.price?.toLocaleString()} {t('currency')}</p>
                   </div>
                 </Link>
               ))}

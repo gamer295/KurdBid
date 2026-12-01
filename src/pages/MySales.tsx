@@ -14,7 +14,7 @@ import { pickImage, convertWebPathToBase64, resizeImage } from '../services/imag
 
 const MySales: React.FC = () => {
   const { user, isAdmin } = useAuth();
-  const { t, isRTL } = useLanguage();
+  const { t, isRTL, language } = useLanguage();
 
   const categories = [
     { id: "Electronics", label: t('electronics') },
@@ -43,6 +43,7 @@ const MySales: React.FC = () => {
   const [isFake, setIsFake] = useState(false);
   const [isAuction, setIsAuction] = useState(false);
   const [auctionDuration, setAuctionDuration] = useState("3"); // days
+  const [canEditSettings, setCanEditSettings] = useState(true);
 
   useEffect(() => {
     if (!user) return;
@@ -145,28 +146,38 @@ const MySales: React.FC = () => {
     e.preventDefault();
     if (!user || !title || !price || !description) return;
 
+    const parsedPrice = parseFloat(price);
+    if (isNaN(parsedPrice) || parsedPrice <= 0) {
+      alert(t('validPriceRequired'));
+      return;
+    }
+
     setSubmitting(true);
     try {
       if (images.length === 0) {
-        throw new Error(isRTL ? 'تکایە وێنەیەک دابنێ' : 'Please add at least one image');
+        throw new Error(t('imageRequired'));
       }
 
-      const itemData = {
+      const itemData: any = {
         title,
         description,
-        price: parseFloat(price),
+        price: parsedPrice,
         category,
         imageUrls: images,
         updatedAt: serverTimestamp(),
         isFake: isAdmin ? isFake : false,
         expiresAt: isAdmin && isFake ? new Date(Date.now() + 10 * 60 * 1000) : null,
-        isAuction,
-        startingPrice: isAuction ? parseFloat(price) : null,
-        currentBid: isAuction ? parseFloat(price) : null,
-        bidCount: isAuction ? 0 : null,
-        endsAt: isAuction ? new Date(Date.now() + parseInt(auctionDuration) * 24 * 60 * 60 * 1000) : null,
         status: 'active'
       };
+
+      // Only set these if it's a new item or if we are allowed to edit settings
+      if (!editingItemId || canEditSettings) {
+        itemData.isAuction = isAuction;
+        itemData.startingPrice = isAuction ? parsedPrice : null;
+        itemData.currentBid = isAuction ? parsedPrice : null;
+        itemData.bidCount = isAuction ? 0 : null;
+        itemData.endsAt = isAuction ? new Date(Date.now() + parseInt(auctionDuration) * 24 * 60 * 60 * 1000) : null;
+      }
 
       if (editingItemId) {
         await updateDoc(doc(db, 'items', editingItemId), itemData);
@@ -183,7 +194,7 @@ const MySales: React.FC = () => {
       resetForm();
     } catch (error: any) {
       console.error("Error saving document: ", error);
-      alert(isRTL ? `هەڵەیەک ڕوویدا: ${error.message}` : `Error: ${error.message}`);
+      alert(`${t('errorOccurred')}: ${error.message}`);
     } finally {
       setSubmitting(false);
     }
@@ -208,6 +219,7 @@ const MySales: React.FC = () => {
     setImages(item.imageUrls || []);
     setIsFake(item.isFake || false);
     setIsAuction(item.isAuction || false);
+    setCanEditSettings(!(item.bidCount > 0));
     setShowAddForm(true);
   };
 
@@ -216,7 +228,7 @@ const MySales: React.FC = () => {
       await updateDoc(doc(db, 'items', itemId), { status: 'sold' });
     } catch (error) {
       console.error("Error marking as sold:", error);
-      alert(isRTL ? "هەڵەیەک ڕوویدا لە کاتی گۆڕینی دۆخی کاڵاکە" : "Error marking as sold");
+      alert(t('errorOccurred'));
     }
   };
 
@@ -228,7 +240,7 @@ const MySales: React.FC = () => {
       setItemToDelete(null);
     } catch (error) {
       console.error("Detailed Delete Error:", error);
-      alert(isRTL ? "هەڵەیەک ڕوویدا لە کاتی سڕینەوەی کاڵاکە" : "Error deleting listing. Check console for details.");
+      alert(t('errorOccurred'));
     } finally {
       setDeleting(false);
     }
@@ -264,10 +276,10 @@ const MySales: React.FC = () => {
               </div>
               <div>
                 <h3 className="text-xl font-extrabold text-text-dark">
-                  {isRTL ? 'دڵنیای لە سڕینەوە؟' : 'Are you sure?'}
+                  {t('areYouSure')}
                 </h3>
                 <p className="text-text-light text-sm mt-2">
-                  {isRTL ? 'ئەم پڕۆسەیە ناگەڕێتەوە و کاڵاکە لە لیستەکە نامێنێت.' : 'This action cannot be undone and your listing will be removed.'}
+                  {t('deleteListingConfirm')}
                 </p>
               </div>
               <div className="flex gap-3 pt-2">
@@ -286,7 +298,7 @@ const MySales: React.FC = () => {
                   {deleting ? (
                     <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   ) : <Trash2 className="w-4 h-4" />}
-                  {isRTL ? 'بیسڕەوە' : 'Delete'}
+                  {t('delete')}
                 </button>
               </div>
             </motion.div>
@@ -327,7 +339,7 @@ const MySales: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-text-light uppercase tracking-wider flex items-center gap-1">
-                      <DollarSign className="w-3 h-3" /> {t('price')} (IQD)
+                      <DollarSign className="w-3 h-3" /> {t('price')} ({t('currency')})
                     </label>
                     <input
                       required
@@ -362,10 +374,11 @@ const MySales: React.FC = () => {
                           <p className="text-[10px] text-text-light font-bold uppercase tracking-widest">{t('usersCanBid')}</p>
                         </div>
                       </div>
-                      <label className="relative inline-flex items-center cursor-pointer">
+                      <label className={cn("relative inline-flex items-center", canEditSettings ? "cursor-pointer" : "cursor-not-allowed opacity-50")}>
                         <input 
                           type="checkbox" 
                           checked={isAuction} 
+                          disabled={!canEditSettings}
                           onChange={(e) => setIsAuction(e.target.checked)}
                           className="sr-only peer" 
                         />
@@ -384,9 +397,9 @@ const MySales: React.FC = () => {
                         value={auctionDuration}
                         onChange={(e) => setAuctionDuration(e.target.value)}
                       >
-                        <option value="1">{isRTL ? '١ ڕۆژ' : '1 Day'}</option>
-                        <option value="3">{isRTL ? '٣ ڕۆژ' : '3 Days'}</option>
-                        <option value="7">{isRTL ? '٧ ڕۆژ' : '7 Days'}</option>
+                        <option value="1">{t('oneDay')}</option>
+                        <option value="3">{t('threeDays')}</option>
+                        <option value="7">{t('sevenDays')}</option>
                       </select>
                     </div>
                   )}
@@ -406,7 +419,7 @@ const MySales: React.FC = () => {
 
                 <div className="space-y-4">
                   <label className="text-xs font-bold text-text-light uppercase tracking-wider flex items-center gap-2">
-                    <ImageIcon className="w-3 h-3" /> {isRTL ? 'وێنەکان' : 'Images'}
+                    <ImageIcon className="w-3 h-3" /> {t('images')}
                   </label>
                   
                   <div 
@@ -434,7 +447,7 @@ const MySales: React.FC = () => {
                         <Plus className={cn("w-8 h-8", isDragActive ? "text-primary" : "text-text-light")} />
                       )}
                       <p className="text-xs font-bold text-text-dark">
-                        {processingImages ? (isRTL ? 'خەریکی پڕۆسێسکردنە...' : 'Processing...') : t('dragAndDrop')}
+                        {processingImages ? t('processing') : t('dragAndDrop')}
                       </p>
                       <p className="text-[10px] text-text-light">{t('maxFilesWarning')}</p>
                     </div>
@@ -461,8 +474,8 @@ const MySales: React.FC = () => {
                     <div className="flex items-center gap-3">
                       <ShieldCheck className="w-5 h-5 text-orange-600" />
                       <div>
-                        <p className="text-sm font-bold text-orange-900">{isRTL ? 'پۆستی فەیک' : 'Fake Post'}</p>
-                        <p className="text-[10px] text-orange-600 uppercase font-bold tracking-widest">{isRTL ? 'تەنها بۆ ئەدمینەکان دەردەکەوێت' : 'Admin only - Self-deletes in 10m'}</p>
+                        <p className="text-sm font-bold text-orange-900">{t('fakePost')}</p>
+                        <p className="text-[10px] text-orange-600 uppercase font-bold tracking-widest">{t('adminOnlyInfo')}</p>
                       </div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -494,7 +507,7 @@ const MySales: React.FC = () => {
         {loading ? (
           <div className="col-span-full py-20 text-center text-text-light font-bold">
             <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
-            {isRTL ? 'چاوەڕێبە...' : 'Loading...'}
+            {t('loading')}
           </div>
         ) : items.length > 0 ? (
           items.map((item) => (
@@ -505,7 +518,7 @@ const MySales: React.FC = () => {
                   <span className="bg-green-600 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">{t('sold')}</span>
                 )}
                 {item.status === 'removed' && (
-                  <span className="bg-red-600 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">{isRTL ? 'سڕاوەتەوە' : 'REMOVED'}</span>
+                  <span className="bg-red-600 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">{t('removedStatus')}</span>
                 )}
               </div>
               <div className="mt-4 flex gap-2">
@@ -544,7 +557,7 @@ const MySales: React.FC = () => {
           <div className="col-span-full py-20 text-center bg-white rounded-3xl border border-dashed border-border-polish shadow-inner">
             <Package className="w-16 h-16 text-border-polish mx-auto mb-4" />
             <h3 className="text-xl font-extrabold text-text-dark">{t('noListings')}</h3>
-            <p className="text-text-light text-sm mt-2">{isRTL ? 'دەتوانیت هەر ئێستا یەکەم کاڵا دابنێیت' : 'Start selling by listing your first item.'}</p>
+            <p className="text-text-light text-sm mt-2">{t('noListingsDesc')}</p>
           </div>
         )}
       </div>

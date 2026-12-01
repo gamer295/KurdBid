@@ -16,17 +16,23 @@ export const db = initializeFirestore(app, {
   experimentalForceLongPolling: true, // Often helps with firewall/proxy issues in sandboxed frames
 }, (firebaseConfig as any).firestoreDatabaseId);
 
-// Enable persistence for better offline experience and resilience
+// Enable persistence for better offline experience and resilience when browser storage is accessible
 if (typeof window !== 'undefined') {
-  enableMultiTabIndexedDbPersistence(db).catch((err) => {
-    if (err.code === 'failed-precondition') {
-      // Multiple tabs open, persistence can only be enabled in one tab at a a time.
-      console.warn('Firestore persistence failed: Multiple tabs open');
-    } else if (err.code === 'unimplemented') {
-      // The current browser does not support all of the features required to enable persistence
-      console.warn('Firestore persistence is not supported by this browser');
-    }
-  });
+  let canUseStorage = false;
+  try {
+    canUseStorage = Boolean(window.localStorage && window.indexedDB);
+  } catch {
+    canUseStorage = false;
+  }
+  if (canUseStorage) {
+    enableMultiTabIndexedDbPersistence(db).catch((err) => {
+      if (err.code === 'failed-precondition') {
+        console.warn('Firestore persistence failed: Multiple tabs open');
+      } else if (err.code === 'unimplemented') {
+        console.warn('Firestore persistence is not supported by this browser');
+      }
+    });
+  }
 }
 
 async function testConnection() {

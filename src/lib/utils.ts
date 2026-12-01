@@ -8,7 +8,12 @@ export function cn(...inputs: ClassValue[]) {
 export function formatDate(date: any) {
   if (!date) return '';
   const d = date.toDate ? date.toDate() : new Date(date);
-  const lang = localStorage.getItem('kurd-bid-lang') || 'ku';
+  let lang = 'ku';
+  try {
+    lang = window.localStorage.getItem('kurd-bid-lang') || 'ku';
+  } catch {
+    lang = 'ku';
+  }
   
   if (lang === 'ku') {
     return d.toLocaleDateString('ku-Arab-IQ', {

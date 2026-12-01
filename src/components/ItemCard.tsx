@@ -23,7 +23,7 @@ interface Item {
 import { useLanguage } from '../context/LanguageContext';
 
 const ItemCard: React.FC<{ item: Item }> = ({ item }) => {
-  const { isRTL } = useLanguage();
+  const { t, isRTL } = useLanguage();
   const [showReportModal, setShowReportModal] = useState(false);
 
   return (
@@ -67,10 +67,10 @@ const ItemCard: React.FC<{ item: Item }> = ({ item }) => {
         <div className="p-4 flex-1">
           <div className="flex items-center justify-between mb-1">
             <div className="text-[17px] font-black text-primary tracking-tight">
-              {(item.isAuction ? (item.currentBid || item.price) : item.price).toLocaleString()} {isRTL ? 'د.ع' : 'IQD'}
+              {(item.isAuction ? (item.currentBid ?? item.price ?? 0) : (item.price ?? 0)).toLocaleString()} {t('currency')}
             </div>
             {item.isAuction && (
-              <div className="text-[10px] font-bold text-text-light uppercase tracking-widest">{isRTL ? 'گرەو' : 'Bid'}</div>
+              <div className="text-[10px] font-bold text-text-light uppercase tracking-widest">{t('bid')}</div>
             )}
           </div>
           <h3 className="text-[14px] font-semibold text-text-dark mb-2 line-clamp-1 group-hover:text-primary transition-colors">

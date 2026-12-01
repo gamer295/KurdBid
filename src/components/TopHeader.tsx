@@ -12,10 +12,19 @@ const TopHeader: React.FC<TopHeaderProps> = ({ onMenuClick }) => {
   const { user, profile, isAdmin, signOut } = useAuth();
   const { language, setLanguage, t } = useLanguage();
   const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = React.useState('');
 
   const handleLogout = async () => {
     await signOut();
     navigate('/login');
+  };
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchTerm.trim()) {
+      navigate(`/?q=${encodeURIComponent(searchTerm.trim())}`);
+      setSearchTerm('');
+    }
   };
 
   const toggleLanguage = () => {
@@ -31,14 +40,16 @@ const TopHeader: React.FC<TopHeaderProps> = ({ onMenuClick }) => {
         <Menu className="w-6 h-6" />
       </button>
 
-      <div className="flex-1 relative max-w-xl">
+      <form onSubmit={handleSearch} className="flex-1 relative max-w-xl">
         <Search className="absolute ltr:left-3.5 rtl:right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-light opacity-50" />
         <input
           type="text"
           placeholder={t('searchPlaceholder')}
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
           className="w-full ltr:pl-10 rtl:pr-10 ltr:pr-4 rtl:pl-4 py-2.5 rounded-md border border-border-polish bg-[#fafbfc] text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary transition-all"
         />
-      </div>
+      </form>
 
       <div className="flex items-center gap-3 md:gap-5">
         <button 

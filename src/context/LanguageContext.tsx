@@ -18,6 +18,7 @@ const translations: Translations = {
   settings: { ku: 'ڕێکخستنەکان', en: 'Settings' },
   admin: { ku: 'سەرپەرشتیار', en: 'Admin' },
   logout: { ku: 'چوونەدەرەوە', en: 'Logout' },
+  currency: { ku: 'د.ع', en: 'IQD' },
   
   // Home / General
   searchPlaceholder: { ku: 'گەڕان بۆ کاڵاکان...', en: 'Search items...' },
@@ -37,6 +38,17 @@ const translations: Translations = {
   noItemsFound: { ku: 'هیچ کاڵایەک نەدۆزرایەوە', en: 'No items found' },
   tryAdjustFilters: { ku: 'هەوڵبدە فلتەرەکان بگۆڕیت', en: 'Try adjusting your filters' },
   viewListings: { ku: 'بینینی کاڵاکان', en: 'View Listings' },
+  filters: { ku: 'فلتەرەکان', en: 'Filters' },
+  sortBy: { ku: 'ڕیزبەندی', en: 'Sort By' },
+  newestEntries: { ku: 'نوێترینەکان', en: 'Newest' },
+  priceLowToHigh: { ku: 'نرخ: کەم بۆ زۆر', en: 'Price: Low to High' },
+  priceHighToLow: { ku: 'نرخ: زۆر بۆ کەم', en: 'Price: High to Low' },
+  priceRange: { ku: 'مەودای نرخ', en: 'Price Range' },
+  min: { ku: 'کەمترین', en: 'Min' },
+  max: { ku: 'زۆرترین', en: 'Max' },
+  resetFilters: { ku: 'سەرەتاکردنەوە', en: 'Reset Filters' },
+  apply: { ku: 'جێبەجێکردن', en: 'Apply' },
+  cancel: { ku: 'پەشیمانبوونەوە', en: 'Cancel' },
 
   // Profile / Settings
   customizeProfile: { ku: 'دەستکاری پڕۆفایل', en: 'Customize Profile' },
@@ -49,6 +61,18 @@ const translations: Translations = {
   preferences: { ku: 'پەسەندکراوەکان', en: 'Preferences' },
   emailNotifications: { ku: 'ئاگادارکەرەوەی ئیمەیڵ', en: 'Email Notifications' },
   safetyAlerts: { ku: 'ئاگاداری سەلامەتی', en: 'Safety Alerts' },
+  delete: { ku: 'بیسڕەوە', en: 'Delete' },
+  areYouSure: { ku: 'ئایا دڵنیای؟', en: 'Are you sure?' },
+  confirmDelete: { ku: 'ئایا دڵنیای لە سڕینەوە؟', en: 'Are you sure you want to delete?' },
+  deleteListingConfirm: { ku: 'ئەم پڕۆسەیە ناگەڕێتەوە و کاڵاکە لە لیستەکە نامێنێت.', en: 'This action cannot be undone and your listing will be removed.' },
+  user: { ku: 'بەکارهێنەر', en: 'User' },
+  rank: { ku: 'پلە', en: 'Rank' },
+  noReports: { ku: 'هیچ ڕیپۆرتێکی چاوەڕێکراو نییە', en: 'No pending reports' },
+  by: { ku: 'لە لایەن', en: 'By' },
+  aiIsResponding: { ku: 'AI خەریکی وەڵامدانەوەیە...', en: 'AI is responding...' },
+  releaseToStop: { ku: 'بۆ وەستان دەست هەڵبگرە', en: 'Release to stop' },
+  voiceMessageReady: { ku: 'پەیامێکی دەنگی ئامادەیە', en: 'Voice Message Ready' },
+  clickSendToDeliver: { ku: 'کرتە لە ناردن بکە بۆ گەیاندن', en: 'Click send to deliver' },
   publicProfile: { ku: 'پڕۆفایلی گشتی', en: 'Public Profile' },
   accountSecurity: { ku: 'سەلامەتی هەژمار', en: 'Account Security' },
   phoneWarning: { 
@@ -65,6 +89,15 @@ const translations: Translations = {
   sold: { ku: 'فرۆشرا', en: 'Sold' },
   active: { ku: 'چالاک', en: 'Active' },
   call: { ku: 'پەیوەندی بکە', en: 'Call' },
+  ownItemBidError: { ku: 'تۆ ناتوانیت گرەو لەسەر کاڵاکەی خۆت بکەیت', en: 'You cannot bid on your own item.' },
+  ownItemMessageError: { ku: 'تۆ ناتوانیت پەیام بۆ کاڵاکەی خۆت بنێریت', en: 'You cannot message yourself about your own item.' },
+  validPriceRequired: { ku: 'تکایە نرخێکی دروست دابنێ', en: 'Please enter a valid price' },
+  imageRequired: { ku: 'تکایە وێنەیەک دابنێ', en: 'Please add at least one image' },
+  fakePost: { ku: 'پۆستی فەیک', en: 'Fake Post' },
+  adminOnlyInfo: { ku: 'تەنها بۆ ئەدمینەکان دەردەکەوێت - دوای ١٠ خولەک دەسڕێتەوە', en: 'Admin only - Self-deletes in 10m' },
+  bidUpdateNotify: { ku: 'گرەوی نوێ ی {amount} د.ع بۆ {title}', en: 'New bid of {amount} IQD for {title}' },
+  messageNotify: { ku: 'داواکاری نوێ لە لایەن {user} بۆ {title}', en: 'New inquiry from {user} about {title}' },
+  confirmDeleteListing: { ku: 'ئایا دڵنیای لە سڕینەوەی ئەم کاڵایە؟', en: 'Are you sure you want to take down this listing?' },
   
   // My Sales / Postings
   mySalesTitle: { ku: 'فرۆشتنەکانم', en: 'My Sales' },
@@ -109,8 +142,18 @@ const translations: Translations = {
   justNow: { ku: 'ئێستا', en: 'Just now' },
   backToItems: { ku: 'گەڕانەوە بۆ کاڵاکان', en: 'Back to items' },
   noConversations: { ku: 'هیچ گفتوگۆیەک نییە', en: 'No conversations' },
-  talkToAi: { ku: 'قسەکردن لەگەڵ زیرەکی دەستکرد', en: 'Talk to AI' },
+  loadingMessages: { ku: 'گەڕان بۆ نامەکان...', en: 'Loading messages...' },
+  chatHistoryMsg: { ku: 'مێژووی گفتوگۆکانت لەگەڵ کڕیار و فرۆشیارەکان.', en: 'Your chat history with buyers and sellers.' },
+  chatAppearanceMsg: { ku: 'کاتێک نامە بۆ فرۆشیارێک دەنێریت، چاتەکە لێرە دەردەکەوێت.', en: 'When you message a seller, the chat will appear here.' },
+  talkToAi: { ku: 'قسەکردنی لەگەڵ زیرەکی دەستکرد', en: 'Talk to AI' },
   recording: { ku: 'خەریکی تۆمارکردنە...', en: 'Recording...' },
+  typeMessage: { ku: 'نامەیەک بنووسە...', en: 'Type a message...' },
+  online: { ku: 'چالاک', en: 'ONLINE' },
+  imageMsg: { ku: '📷 وێنە', en: '📷 Image' },
+  voiceMsg: { ku: '🎤 پەیامی دەنگی', en: '🎤 Voice message' },
+  micNotSupported: { ku: 'بەداخەوە مایکڕۆفۆن لەم وێبگەڕەدا پشتگیری ناکرێت', en: 'Microphone access is not supported in this browser.' },
+  micPermissionDenied: { ku: 'تکایە ڕێگە بدە بە مایکڕۆفۆن بۆ ناردنی پەیامی دەنگی.', en: 'Microphone permission denied.' },
+  micAccessError: { ku: 'هەڵەیەک ڕوویدا لە دەستگەیشتن بە مایکڕۆفۆن.', en: 'Could not access microphone.' },
   
   // Navigation Short (for bottom nav)
   homeShort: { ku: 'سەرەتا', en: 'Home' },
@@ -119,11 +162,9 @@ const translations: Translations = {
   purchasesShort: { ku: 'کڕینەکان', en: 'Purchases' },
   settingsShort: { ku: 'هەژمار', en: 'Account' },
   adminShort: { ku: 'ئادمین', en: 'Admin' },
-  
-  releaseToStop: { ku: 'دەست هەڵبگرە بۆ وەستان', en: 'Release to stop' },
-  voiceMessageReady: { ku: 'پەیامێکی دەنگی ئامادەیە', en: 'Voice Message Ready' },
-  clickSendToDeliver: { ku: 'کرتە لە ناردن بکە بۆ گەیاندن', en: 'Click send to deliver' },
-  aiIsResponding: { ku: 'زیرەکی دەستکرد خەریکی وەڵامدانەوەیە...', en: 'AI is responding...' },
+  oneDay: { ku: '١ ڕۆژ', en: '1 Day' },
+  threeDays: { ku: '٣ ڕۆژ', en: '3 Days' },
+  sevenDays: { ku: '٧ ڕۆژ', en: '7 Days' },
   
   // Ad Management Extra
   systemSettings: { ku: 'ڕێکخستنەکانی سیستم', en: 'System Settings' },
@@ -169,7 +210,6 @@ const translations: Translations = {
   noListingsDesc: { ku: 'دەتوانیت هەر ئێستا یەکەم کاڵا دابنێیت بۆ فرۆشتن.', en: 'Start selling by listing your first item.' },
   noMessagesDesc: { ku: 'کاتێک نامە بۆ فرۆشیارێک دەنێریت، گفتوگۆکە لێرە دەردەکەوێت.', en: 'When you message a seller, the chat will appear here.' },
   chatHistory: { ku: 'مێژووی گفتوگۆکانت لەگەڵ کڕیار و فرۆشیارەکان.', en: 'Your chat history with buyers and sellers.' },
-  loadingMessages: { ku: 'گەڕان بۆ نامەکان...', en: 'Loading messages...' },
   loadingPurchases: { ku: 'گەڕان بۆ کڕینەکانت...', en: 'Loading purchases...' },
   videoDuration: { ku: 'ماوەی ڤیدیۆ (چرکە)', en: 'Video Duration (seconds)' },
   seconds: { ku: 'چرکە', en: 'seconds' },
@@ -178,6 +218,7 @@ const translations: Translations = {
   resolveReport: { ku: 'ڕیپۆرتەکە چارەسەر بکە و لایبەرە؟', en: 'Resolve and clear this report?' },
   promoteUser: { ku: 'ئەم بەکارهێنەرە بەرز بکەرەوە بۆ پلەی ستاف؟', en: 'Promote this user to staff?' },
   removeAdmin: { ku: 'ئەم پلەیە لەم بەکارهێنەرە وەربگرەوە؟', en: 'Remove administrative privileges from this user?' },
+  removeAdminLabel: { ku: 'لابردنی ئەدمین', en: 'Remove Admin' },
   unbanUser: { ku: 'باندەکەی لەسەر لابەرە؟', en: 'Unban this user?' },
   banDurationPrompt: { ku: 'ماوەی باند (بۆ نموونە: ٧ ڕۆژ، هەروەهرێ، ٢٤ کاتژمێر):', en: "Ban duration (e.g. '7 days', 'Permanent', '24 hours'):" },
   noAdsYet: { ku: 'هیچ ڕێکلامێکی تایبەت زیاد نەکراوە.', en: 'No custom advertisements added yet.' },
@@ -191,9 +232,6 @@ const translations: Translations = {
   welcome: { ku: 'خێربێیت بۆ کوردبید', en: 'Welcome to KurdBid' },
   loginDesc: { ku: 'گەورەترین بازاڕی ئۆنلاین بۆ کڕین و فرۆشتنی کاڵاکانت لە کوردستان.', en: 'The premier marketplace for our community.' },
   termsAgreement: { ku: 'بەتەواوکردنی ئەم هەنگاوە، تۆ ڕازیت بە هەموو مەرج و یاساکانی کوردبید.', en: 'By signing in, you agree to our Terms of Service and Community Guidelines.' },
-  stats: { ku: 'ئامارەکانی بازاڕ', en: 'Market Stats' },
-  totalItems: { ku: 'کۆی شتومەکەکان', en: 'Total Items' },
-  activeUsers: { ku: 'بەکارهێنەرە چالاکەکان', en: 'Active Users' },
   featured: { ku: 'پێشنیارکراو', en: 'Featured' },
   selectLanguage: { ku: 'زمان', en: 'Language' },
 
@@ -212,6 +250,7 @@ const translations: Translations = {
   backToLogin: { ku: 'بگەڕەوە بۆ چوونەژوورەوە', en: 'Back to Login' },
 
   // Bidding System
+  bid: { ku: 'گرەو', en: 'Bid' },
   liveAuction: { ku: 'زیادکردنی ئاشکرا', en: 'Live Auction' },
   currentBid: { ku: 'گرەوی ئێستا', en: 'Current Bid' },
   startingPrice: { ku: 'نرخی دەستپێکردن', en: 'Starting Price' },
@@ -241,6 +280,14 @@ const translations: Translations = {
   changePhoto: { ku: 'گۆڕینی وێنە', en: 'Change Photo' },
   photoUrlPlaceholder: { ku: 'لینکی وێنە لێرە دابنێ', en: 'Paste photo URL here' },
   uploadPhoto: { ku: 'وێنە دابنێ', en: 'Upload Photo' },
+  profileUpdated: { ku: 'بە سەرکەوتوویی نوێکرایەوە', en: 'Profile updated successfully!' },
+  saving: { ku: 'خەریکی پاراستنە...', en: 'Saving...' },
+  clearPhoto: { ku: 'سڕینەوەی وێنە', en: 'Clear Photo' },
+  photoChangeInst: { ku: 'تۆ دەتوانی وێنەکە بگۆڕیت یان بیسڕیتەوە', en: 'You can change the photo or clear it' },
+  googleSecurityMsg: { ku: 'هەژمارەکەت پارێزراوە لە ڕێگەی گووگڵەوە.', en: 'Your account is secured via Google Authentication.' },
+  failedUpdateProfile: { ku: 'نوێکردنەوەی پڕۆفایل سەرکەوتوو نەبوو', en: 'Failed to update profile' },
+  deleteAdConfirm: { ku: 'ئایا دڵنیای لە سڕینەوەی ئەم ڕێکلامە؟', en: 'Are you sure you want to delete this ad?' },
+  removeListingConfirm: { ku: 'ئایا دڵنیای لە سڕینەوەی ئەم کاڵایە؟', en: 'Are you sure you want to remove this listing indefinitely?' },
 };
 
 
@@ -255,12 +302,20 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>(() => {
-    const saved = localStorage.getItem('kurd-bid-lang');
-    return (saved as Language) || 'ku'; // Default to Kurdish
+    try {
+      const saved = window.localStorage.getItem('kurd-bid-lang');
+      return (saved as Language) || 'ku'; // Default to Kurdish
+    } catch {
+      return 'ku';
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem('kurd-bid-lang', language);
+    try {
+      window.localStorage.setItem('kurd-bid-lang', language);
+    } catch {
+      // Ignore storage access errors in restricted iframes
+    }
     document.documentElement.dir = language === 'ku' ? 'rtl' : 'ltr';
     document.documentElement.lang = language;
   }, [language]);

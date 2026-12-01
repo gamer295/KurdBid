@@ -130,8 +130,7 @@ const AdminDashboard: React.FC = () => {
   };
 
   const handleRemoveItem = async (itemId: string) => {
-    const confirmMsg = isRTL ? 'ئایا دڵنیای لە سڕینەوەی ئەم کاڵایە؟' : 'Remove this listing indefinitely?';
-    if (confirm(confirmMsg)) {
+    if (confirm(t('removeListingConfirm'))) {
       try {
         await updateDoc(doc(db, 'items', itemId), { status: 'removed' });
         alert(t('itemRemoved'));
@@ -229,7 +228,7 @@ const AdminDashboard: React.FC = () => {
   };
 
   const deleteAd = async (adId: string) => {
-    if (confirm("Delete this advertisement?")) {
+    if (confirm(t('deleteAdConfirm'))) {
       await deleteDoc(doc(db, 'ads', adId));
     }
   };
@@ -412,7 +411,7 @@ const AdminDashboard: React.FC = () => {
             <table className="w-full text-left">
               <thead>
                 <tr className="bg-gray-50 text-xs font-bold uppercase text-gray-400 h-12">
-                  <th className="px-6">{isRTL ? 'بەکارهێنەر' : 'User'}</th>
+                  <th className="px-6">{t('user')}</th>
                   <th className="px-6">{t('status')}</th>
                   <th className="px-6 text-right">{t('actions')}</th>
                 </tr>
@@ -449,7 +448,7 @@ const AdminDashboard: React.FC = () => {
                       <div className="flex items-center justify-end gap-2">
                         <div className="relative group">
                           <button className="btn-polish flex items-center gap-1">
-                            <ShieldCheck className="w-3 h-3" /> {isRTL ? 'پلە' : 'Rank'}
+                            <ShieldCheck className="w-3 h-3" /> {t('rank')}
                           </button>
                           <div className={cn(
                             "absolute bottom-full mb-2 w-40 bg-white rounded-xl shadow-xl border p-1 hidden group-hover:block z-50",
@@ -466,7 +465,7 @@ const AdminDashboard: React.FC = () => {
                             </button>
                             <div className="border-t my-1 pt-1">
                               <button onClick={() => handleUpdateRank(u.id, u.adminRank, null)} className="w-full text-left px-3 py-2 text-[10px] font-bold hover:bg-red-50 rounded-lg text-red-600 flex items-center justify-between">
-                                Remove Admin
+                                {t('removeAdminLabel')}
                               </button>
                             </div>
                           </div>
@@ -520,7 +519,7 @@ const AdminDashboard: React.FC = () => {
                     <img src={item.imageUrls?.[0]} className="w-12 h-12 rounded-xl bg-gray-100 object-cover border border-gray-100 shadow-sm" referrerPolicy="no-referrer" />
                     <div>
                       <p className="font-bold text-gray-900 text-sm line-clamp-1">{item.title}</p>
-                      <p className="text-[10px] text-gray-500 font-medium">By {item.sellerName}</p>
+                      <p className="text-[10px] text-gray-500 font-medium">{t('by')} {item.sellerName}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -541,7 +540,7 @@ const AdminDashboard: React.FC = () => {
               ))}
               {filteredItems.length === 0 && (
                 <div className="py-20 text-center text-gray-400 font-bold">
-                  {isRTL ? 'هیچ کاڵایەک نەدۆزرایەوە' : 'No items found'}
+                  {t('noItemsFound')}
                 </div>
               )}
             </div>
@@ -607,7 +606,7 @@ const AdminDashboard: React.FC = () => {
           ) : (
             <div className="py-20 text-center space-y-3">
                <ShieldCheck className="w-12 h-12 text-green-200 mx-auto" />
-               <p className="text-gray-400 font-medium">{isRTL ? 'هیچ ڕیپۆرتێکی چاوەڕێکراو نییە' : 'No pending reports'}</p>
+               <p className="text-gray-400 font-medium">{t('noReports')}</p>
             </div>
           )}
         </div>

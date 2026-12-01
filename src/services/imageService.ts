@@ -81,20 +81,26 @@ export const resizeImage = (base64Str: string, maxWidth = 400, maxHeight = 400, 
         
         let result = canvas.toDataURL('image/jpeg', quality);
         
-        // Final sanity check: Firestore limit is 1MB. Base64 is ~1.37x binary.
-        // 1MB = 1,048,576 bytes.
-        // We want to stay well under that. Let's say 800,000 characters.
+        // Recursive reduction if still too large
+        // 1,048,576 is the hard limit, we target 800,000 for safety margin
         if (result.length > 800000) {
-          // If still too big, try smaller dimensions and lower quality
-          const smallerCanvas = document.createElement('canvas');
-          smallerCanvas.width = width * 0.7;
-          smallerCanvas.height = height * 0.7;
-          const sctx = smallerCanvas.getContext('2d');
-          if (sctx) {
-            sctx.fillStyle = '#FFFFFF';
-            sctx.fillRect(0, 0, smallerCanvas.width, smallerCanvas.height);
-            sctx.drawImage(canvas, 0, 0, smallerCanvas.width, smallerCanvas.height);
-            result = smallerCanvas.toDataURL('image/jpeg', 0.2);
+          let scale = 0.8;
+          let currentQuality = quality;
+          
+          while (result.length > 800000 && scale > 0.1) {
+            const smallerCanvas = document.createElement('canvas');
+            smallerCanvas.width = width * scale;
+            smallerCanvas.height = height * scale;
+            const sctx = smallerCanvas.getContext('2d');
+            if (sctx) {
+              sctx.fillStyle = '#FFFFFF';
+              sctx.fillRect(0, 0, smallerCanvas.width, smallerCanvas.height);
+              sctx.drawImage(img, 0, 0, smallerCanvas.width, smallerCanvas.height);
+              
+              currentQuality = Math.max(0.1, currentQuality - 0.1);
+              result = smallerCanvas.toDataURL('image/jpeg', currentQuality);
+            }
+            scale -= 0.1;
           }
         }
         

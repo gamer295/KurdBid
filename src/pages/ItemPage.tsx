@@ -120,11 +120,16 @@ const ItemPage: React.FC = () => {
       return;
     }
 
+    if (user.uid === item.sellerId) {
+      alert(t('ownItemBidError'));
+      return;
+    }
+
     const amount = parseFloat(bidAmount);
     const minBid = (item.currentBid || item.startingPrice || 0) + 1;
 
     if (isNaN(amount) || amount < minBid) {
-      alert(isRTL ? t('higherBidRequired').replace('{n}', minBid.toLocaleString()) : `Minimum bid is ${minBid.toLocaleString()} IQD`);
+      alert(t('higherBidRequired').replace('{n}', minBid.toLocaleString()));
       return;
     }
 
@@ -171,9 +176,7 @@ const ItemPage: React.FC = () => {
         transaction.set(notificationRef, {
           userId: item.sellerId,
           type: 'bid',
-          content: isRTL 
-            ? `گرەوی نوێ ی ${amount.toLocaleString()} د.ع بۆ ${item.title}` 
-            : `New bid of ${amount.toLocaleString()} IQD for ${item.title}`,
+          content: t('bidUpdateNotify').replace('{amount}', amount.toLocaleString()).replace('{title}', item.title),
           relatedId: item.id,
           createdAt: serverTimestamp(),
           read: false
@@ -193,6 +196,11 @@ const ItemPage: React.FC = () => {
   const handleMessageSeller = async () => {
     if (!user || !item) {
       navigate('/login', { state: { from: location } });
+      return;
+    }
+
+    if (user.uid === item.sellerId) {
+      alert(t('ownItemMessageError'));
       return;
     }
 
@@ -230,9 +238,7 @@ const ItemPage: React.FC = () => {
         await addDoc(collection(db, 'notifications'), {
           userId: item.sellerId,
           type: 'message',
-          content: isRTL 
-            ? `داواکاری نوێ لە لایەن ${user.displayName} بۆ ${item.title}` 
-            : `New inquiry from ${user.displayName} about ${item.title}`,
+          content: t('messageNotify').replace('{user}', user.displayName || 'User').replace('{title}', item.title),
           relatedId: conversationId,
           createdAt: serverTimestamp(),
           read: false
@@ -253,13 +259,13 @@ const ItemPage: React.FC = () => {
     
     if (!canDelete) return;
 
-    if (confirm(t('ku') === 'ku' ? 'ئایا دڵنیای لە سڕینەوەی ئەم کاڵایە؟' : 'Are you sure you want to take down this listing?')) {
+    if (confirm(t('confirmDeleteListing'))) {
       try {
         await updateDoc(doc(db, 'items', item.id), { status: 'removed' });
         navigate('/');
       } catch (err) {
         console.error("Take down error:", err);
-        alert(isRTL ? "هەڵەیەک ڕوویدا لە کاتی سڕینەوەدا. تکایە دواتر هەوڵ بدەرەوە." : "Error taking down item. Please try again.");
+        alert(t('errorOccurred'));
       }
     }
   };
@@ -278,7 +284,7 @@ const ItemPage: React.FC = () => {
     }
   };
 
-  if (loading) return <div className="flex items-center justify-center min-h-[400px]">{t('ku') === 'ku' ? 'چاوەڕێبە...' : 'Loading...'}</div>;
+  if (loading) return <div className="flex items-center justify-center min-h-[400px]">{t('loading')}</div>;
   if (!item) return <div className="text-center py-20">{t('noItemsFound')}</div>;
 
   return (
@@ -343,7 +349,7 @@ const ItemPage: React.FC = () => {
                     <div className="space-y-1">
                       <p className="text-[10px] text-text-light font-bold uppercase tracking-widest">{t('currentBid')}</p>
                       <p className="text-3xl font-black text-text-dark">
-                        {(item.currentBid || item.price).toLocaleString()} <span className="text-lg text-primary">{isRTL ? 'د.ع' : 'IQD'}</span>
+                        {(item.currentBid || item.price).toLocaleString()} <span className="text-lg text-primary">{t('currency')}</span>
                       </p>
                     </div>
                     <div className="space-y-1">
@@ -368,7 +374,7 @@ const ItemPage: React.FC = () => {
                </div>
             ) : (
               <p className="text-3xl font-bold text-primary">
-                {item.price.toLocaleString()} {isRTL ? 'د.ع' : 'IQD'}
+                {item.price.toLocaleString()} {t('currency')}
               </p>
             )}
 
@@ -482,7 +488,7 @@ const ItemPage: React.FC = () => {
                          "text-[10px] font-mono font-bold transition-colors",
                          (bidAmount !== '' && parseFloat(bidAmount) < (item.currentBid || item.startingPrice || 0) + 1) ? "text-danger animate-pulse" : "text-primary"
                        )}>
-                         {((item.currentBid || item.price) + 1).toLocaleString()} {isRTL ? 'د.ع' : 'IQD'}
+                         {((item.currentBid || item.price) + 1).toLocaleString()} {t('currency')}
                        </span>
                     </div>
                     <div className="flex gap-2">
@@ -499,7 +505,7 @@ const ItemPage: React.FC = () => {
                                 : "border-border-polish focus:ring-2 focus:ring-primary"
                           )}
                         />
-                        <div className="absolute top-1/2 -translate-y-1/2 right-4 text-xs font-bold text-text-light pointer-events-none uppercase">{isRTL ? 'د.ع' : 'IQD'}</div>
+                        <div className="absolute top-1/2 -translate-y-1/2 right-4 text-xs font-bold text-text-light pointer-events-none uppercase">{t('currency')}</div>
                       </div>
                       <button 
                         onClick={handlePlaceBid}
